@@ -47,6 +47,18 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'fingerprint_login'              => 'boolean',
+            'face_id_login'                  => 'boolean',
+            'biometric_approve_transactions' => 'boolean',
+        ];
+    }
+
+    public function biometricSettings(): array
+    {
+        return [
+            'fingerprint_login'              => (bool) $this->fingerprint_login,
+            'face_id_login'                  => (bool) $this->face_id_login,
+            'biometric_approve_transactions' => (bool) $this->biometric_approve_transactions,
         ];
     }
 

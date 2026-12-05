@@ -14,6 +14,9 @@ use App\Http\Controllers\User\Home\RecentTransactionsController;
 use App\Http\Controllers\User\Home\SummaryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\User\Security\BiometricStatusController;
+use App\Http\Controllers\User\Security\FingerprintController;
+use App\Http\Controllers\User\Security\BiometricTransactionController;
 
 Route::prefix('auth')->group(function () {
     // Email or account number + password
@@ -41,6 +44,13 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
     Route::prefix('home')->group(function () {
         Route::get('summary', SummaryController::class);
         Route::get('recent-transactions', RecentTransactionsController::class);
+    });
+
+    Route::prefix('security')->group(function () {
+        Route::get('biometrics', BiometricStatusController::class);
+        Route::post('fingerprint/enable', [FingerprintController::class, 'enable']);
+        Route::post('fingerprint/disable', [FingerprintController::class, 'disable']);
+        Route::post('biometric-transactions', [BiometricTransactionController::class, 'update']);
     });
 
     // later:

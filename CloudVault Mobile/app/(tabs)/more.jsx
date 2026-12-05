@@ -15,7 +15,8 @@ const LOGIN_ROUTE = "/auth/login";
 
 const ACCOUNT_ITEMS = [
   { label: "Personal Information", icon: "person-outline", route: "/profile" },
-  { label: "Security & Biometrics", icon: "shield-checkmark-outline", route: "/security" },
+  // { label: "Security & Biometrics", icon: "shield-checkmark-outline", route: "/screens/security/index" },
+    { label: "Security & Biometrics", icon: "shield-checkmark-outline", route: "/screens/security" },
   { label: "Account Limits & Tier", icon: "card-outline", route: "/limits" },
 ];
 
@@ -68,7 +69,7 @@ export default function More() {
   };
 
   return (
-    <GlassBackground dim={0.5}>
+    <GlassBackground dim={0.3}>
       <StatusBar style="light" />
       <ScrollView
         className="flex-1"
