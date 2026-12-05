@@ -41,7 +41,8 @@
       ],
       "expo-secure-store",
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      ["expo-local-authentication", { "faceIDPermission": "Allow CloudVault Bank to use Face ID to log you in." }]
     ],
     "experiments": {
       "typedRoutes": true,

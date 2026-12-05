@@ -5,7 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { UserContext } from "../context/UserContext";
 import { SafeAreaProvider} from "react-native-safe-area-context";
 import * as Updates from 'expo-updates';
-// import TopLoader from "../components/Toploader";
+import TopLoader from "../components/TopLoader";
 
 export default function RootLayout() {
 
@@ -63,7 +63,7 @@ export default function RootLayout() {
     <UserContext.Provider value={{ user, setUser }}>
        <SafeAreaProvider> 
            <Stack screenOptions={{headerShown: false}} />
-            {/* <TopLoader /> */}
+            <TopLoader />
         </SafeAreaProvider> 
      </UserContext.Provider>
    

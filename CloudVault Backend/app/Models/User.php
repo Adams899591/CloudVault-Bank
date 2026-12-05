@@ -6,11 +6,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable; 
+    use HasApiTokens;
+
 
     /**
      * The attributes that are mass assignable.
@@ -45,4 +49,22 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // function to handle user image
+    protected function profileImageUrl(): Attribute
+    {
+        return Attribute::get(function () {
+            $path = $this->profile_image;
+
+            if (! $path) {
+                return null;                       // no photo yet
+            }
+            if (str_starts_with($path, 'http')) {
+                return $path;
+            }
+            return asset('storage/' . ltrim($path, '/'));
+        });
+    }
+
+
 }

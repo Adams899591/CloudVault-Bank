@@ -1,8 +1,49 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
+// use Illuminate\Http\Request;
+// use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// Route::get('/user', function (Request $request) {
+//     return $request->user();
+// })->middleware('auth:sanctum');
+
+use App\Http\Controllers\Auth\FaceLoginController;
+use App\Http\Controllers\Auth\FingerprintLoginController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\User\Home\RecentTransactionsController;
+use App\Http\Controllers\User\Home\SummaryController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\LogoutController;
+
+Route::prefix('auth')->group(function () {
+    // Email or account number + password
+    Route::post('login', [LoginController::class, 'login'])->middleware('throttle:6,1');
+
+    //logout 
+    Route::post('logout', [LogoutController::class, 'logout'])->middleware(['auth:sanctum', 'abilities:access']);
+
+    // Biometric token only
+    Route::middleware(['auth:sanctum', 'abilities:biometric-login', 'throttle:10,1'])->group(function () {
+        Route::post('fingerprint-login', [FingerprintLoginController::class, 'login']);
+        Route::post('face-login', [FaceLoginController::class, 'login']);
+    });
+});
+
+// // Every other screen's API goes here (normal token only)
+// Route::middleware(['auth:sanctum', 'abilities:access'])->group(function () {
+//     // Route::get('/home', ...);
+// });
+
+
+Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(function () {
+
+    // Home
+    Route::prefix('home')->group(function () {
+        Route::get('summary', SummaryController::class);
+        Route::get('recent-transactions', RecentTransactionsController::class);
+    });
+
+    // later:
+    // Route::prefix('transaction')->group(function () { ... });
+    // Route::prefix('profile')->group(function () { ... });
+});
