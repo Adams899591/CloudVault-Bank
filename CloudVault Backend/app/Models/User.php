@@ -78,5 +78,9 @@ class User extends Authenticatable
         });
     }
 
+    public function hasPin(): bool
+    {
+        return ! empty($this->pin);
+    }
 
 }

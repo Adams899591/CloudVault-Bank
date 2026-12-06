@@ -9,7 +9,7 @@ import GlassBackground from "../../../components/GlassBackground";
 import AppModal from "../../../components/AppModal";
 import LogoLoader from "../../../components/LogoLoader";
 import Skeleton from "../../../components/Skeleton";
-import FingerprintScanner from "../../../app/screens/security/FingerprintScanner";
+import FingerprintScanner from "../../../components/security/FingerprintScanner";
 import api, { errorMessage } from "../../../lib/api";
 import {
   clearBiometricToken,

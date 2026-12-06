@@ -17,6 +17,8 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\User\Security\BiometricStatusController;
 use App\Http\Controllers\User\Security\FingerprintController;
 use App\Http\Controllers\User\Security\BiometricTransactionController;
+use App\Http\Controllers\User\Security\PinStatusController;
+use App\Http\Controllers\User\Security\PinController;
 
 Route::prefix('auth')->group(function () {
     // Email or account number + password
@@ -51,6 +53,9 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
         Route::post('fingerprint/enable', [FingerprintController::class, 'enable']);
         Route::post('fingerprint/disable', [FingerprintController::class, 'disable']);
         Route::post('biometric-transactions', [BiometricTransactionController::class, 'update']);
+        Route::get('pin', PinStatusController::class);
+        Route::post('pin', [PinController::class, 'store'])->middleware('throttle:6,1');
+        Route::post('pin/reset', [PinController::class, 'reset'])->middleware('throttle:6,1');
     });
 
     // later:
