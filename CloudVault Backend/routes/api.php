@@ -15,6 +15,11 @@ use App\Http\Controllers\User\Security\PinController;
 use App\Http\Controllers\User\Security\PasswordController;
 use App\Http\Controllers\User\Profile\ProfileController;
 use App\Http\Controllers\User\Profile\ProfilePhotoController;
+use App\Http\Controllers\User\Card\CardController;
+use App\Http\Controllers\User\Card\CardDetailsController;
+use App\Http\Controllers\User\Card\CardFreezeController;
+use App\Http\Controllers\User\Card\CardLimitsController;
+use App\Http\Controllers\User\Card\CardSettingsController;
 
 Route::prefix('auth')->group(function () {
     // Email or account number + password
@@ -38,12 +43,14 @@ Route::prefix('auth')->group(function () {
 
 Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(function () {
 
-    // Home
+    // Home Section
     Route::prefix('home')->group(function () {
         Route::get('summary', SummaryController::class);
         Route::get('recent-transactions', RecentTransactionsController::class);
     });
 
+
+    // Security Section
     Route::prefix('security')->group(function () {
         Route::get('biometrics', BiometricStatusController::class);
         Route::post('fingerprint/enable', [FingerprintController::class, 'enable']);
@@ -55,9 +62,21 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
         Route::post('password', [PasswordController::class, 'update'])->middleware('throttle:5,1');
     });
 
+    //  Profile Section
     Route::prefix('profile')->group(function () {
         Route::get('/', ProfileController::class);
         Route::post('photo', [ProfilePhotoController::class, 'store'])->middleware('throttle:10,1');
         Route::delete('photo', [ProfilePhotoController::class, 'destroy']);
+    });
+
+    // Cards Route
+    Route::prefix('cards')->group(function () {
+        Route::get('/', [CardController::class, 'index']);
+        Route::get('eligibility', [CardController::class, 'eligibility']);
+        Route::post('/', [CardController::class, 'store'])->middleware('throttle:6,1');
+        Route::post('{card}/details', CardDetailsController::class)->middleware('throttle:10,1');
+        Route::post('{card}/freeze', CardFreezeController::class);
+        Route::post('{card}/limits', CardLimitsController::class);
+        Route::post('{card}/settings', CardSettingsController::class);
     });
 }); 
