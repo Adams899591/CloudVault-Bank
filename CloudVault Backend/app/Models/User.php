@@ -74,6 +74,8 @@ class User extends Authenticatable
             if (str_starts_with($path, 'http')) {
                 return $path;
             }
+
+            // Note: asset() will generate a URL like https://example.com/storage/profile-photos/abc.jpg
             return asset('storage/' . ltrim($path, '/'));
         });
     }

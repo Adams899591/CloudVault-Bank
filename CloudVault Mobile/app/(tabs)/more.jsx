@@ -14,16 +14,15 @@ import { clearSession } from "../../lib/session";
 const LOGIN_ROUTE = "/auth/login";
 
 const ACCOUNT_ITEMS = [
-  { label: "Personal Information", icon: "person-outline", route: "/profile" },
-  // { label: "Security & Biometrics", icon: "shield-checkmark-outline", route: "/screens/security/index" },
-    { label: "Security & Biometrics", icon: "shield-checkmark-outline", route: "/screens/security" },
+  { label: "Personal Information", icon: "person-outline", route: "/screens/profile" },
+  { label: "Security & Biometrics", icon: "shield-checkmark-outline", route: "/screens/security" },
   { label: "Account Limits & Tier", icon: "card-outline", route: "/limits" },
 ];
 
 const SUPPORT_ITEMS = [
   { label: "Notifications", icon: "notifications-outline", route: "/notifications" },
-  { label: "Help & Support", icon: "help-circle-outline", route: "/support" },
-  { label: "Privacy & Legal", icon: "document-text-outline", route: "/privacy" },
+  { label: "Help & Support", icon: "help-circle-outline", route: "/screens/support" },
+  { label: "Privacy & Legal", icon: "document-text-outline", route: "/screens/legal" },
 ];
 
 function MenuRow({ item, last, onPress }) {

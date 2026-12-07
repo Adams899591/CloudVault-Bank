@@ -39,6 +39,13 @@
           }
         }
       ],
+    [
+      "expo-image-picker",
+      {
+        "photosPermission": "CloudVault needs access to your photos to set your profile picture.",
+        "cameraPermission": "CloudVault needs your camera to take a profile picture."
+      }
+    ],
       "expo-secure-store",
       "expo-font",
       "expo-web-browser",

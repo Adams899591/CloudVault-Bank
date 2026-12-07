@@ -1,12 +1,5 @@
 <?php
 
-// use Illuminate\Http\Request;
-// use Illuminate\Support\Facades\Route;
-
-// Route::get('/user', function (Request $request) {
-//     return $request->user();
-// })->middleware('auth:sanctum');
-
 use App\Http\Controllers\Auth\FaceLoginController;
 use App\Http\Controllers\Auth\FingerprintLoginController;
 use App\Http\Controllers\Auth\LoginController;
@@ -19,6 +12,9 @@ use App\Http\Controllers\User\Security\FingerprintController;
 use App\Http\Controllers\User\Security\BiometricTransactionController;
 use App\Http\Controllers\User\Security\PinStatusController;
 use App\Http\Controllers\User\Security\PinController;
+use App\Http\Controllers\User\Security\PasswordController;
+use App\Http\Controllers\User\Profile\ProfileController;
+use App\Http\Controllers\User\Profile\ProfilePhotoController;
 
 Route::prefix('auth')->group(function () {
     // Email or account number + password
@@ -56,9 +52,12 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
         Route::get('pin', PinStatusController::class);
         Route::post('pin', [PinController::class, 'store'])->middleware('throttle:6,1');
         Route::post('pin/reset', [PinController::class, 'reset'])->middleware('throttle:6,1');
+        Route::post('password', [PasswordController::class, 'update'])->middleware('throttle:5,1');
     });
 
-    // later:
-    // Route::prefix('transaction')->group(function () { ... });
-    // Route::prefix('profile')->group(function () { ... });
-});
+    Route::prefix('profile')->group(function () {
+        Route::get('/', ProfileController::class);
+        Route::post('photo', [ProfilePhotoController::class, 'store'])->middleware('throttle:10,1');
+        Route::delete('photo', [ProfilePhotoController::class, 'destroy']);
+    });
+}); 

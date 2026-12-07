@@ -22,10 +22,15 @@ import BalanceCardBackground from "../../components/home/BalanceCardBackground";
 import PromoCarousel from "../../components/home/PromoCarousel";
 import api, { errorMessage } from "../../lib/api";
 import { clearSession } from "../../lib/session";
+import {
+  AvatarSkeleton,
+  BalanceSkeleton,
+  TransactionRowsSkeleton,
+} from "../../components/home/HomeSkeleton";
 
 /* ---------- CHANGE THESE: your screens ---------- */
 const LOGIN_ROUTE = "/auth/login";
-const PROFILE_ROUTE = "/profile";
+const PROFILE_ROUTE = "/screens/profile";
 const NOTIFICATIONS_ROUTE = "/notifications";
 const TRANSACTIONS_ROUTE = "/transactions";
 
@@ -271,6 +276,8 @@ export default function Home() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
 
+  const firstLoad = !summary; // true only until the first data arrives
+
   // remember if the user hid the balance
   useEffect(() => {
     SecureStore.getItemAsync(HIDE_KEY)
@@ -283,8 +290,8 @@ export default function Home() {
   const load = useCallback(async () => {
     try {
       const [s, t] = await Promise.all([
-        api.get("/user/home/summary"),
-        api.get("/user/home/recent-transactions"),
+        api.get("/user/home/summary" , { silent: true }),
+        api.get("/user/home/recent-transactions", { silent: true }),
       ]);
       setSummary(s.data);     
       setTxns(t.data.transactions);
@@ -348,15 +355,21 @@ export default function Home() {
           paddingRight: insets.right + PAD,
         }}
       >
+
+      
+     { firstLoad ? <AvatarSkeleton /> : (
         <Header
           user={summary?.user}
           unread={summary?.unread_notifications ?? 0}
           onProfile={() => router.navigate(PROFILE_ROUTE)}
           onBell={() => router.navigate(NOTIFICATIONS_ROUTE)}
         />
+     )}
+     
 
         {!!error && <Text style={styles.error}>{error}</Text>}
 
+     { firstLoad ? <BalanceSkeleton /> : (
         <View style={{ marginTop: 18 }}>
           <BalanceCard
             account={summary?.account}
@@ -366,19 +379,23 @@ export default function Home() {
           />
         </View>
 
+      )}
+
           <QuickActions onPress={(route) => router.navigate(route)} />
                         
         <View style={{ marginTop: 22 }}>
           <PromoCarousel width={contentW} />
         </View>
 
+      { firstLoad ?  <TransactionRowsSkeleton /> : (
         <RecentTransactions
           items={txns}
           open={txOpen}
           onToggle={toggleTx}
           onViewAll={() => router.navigate(TRANSACTIONS_ROUTE)}
         />
-         
+      )}
+
       </ScrollView>
     </GlassBackground>
   );

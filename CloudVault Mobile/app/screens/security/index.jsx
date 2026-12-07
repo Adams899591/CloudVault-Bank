@@ -10,7 +10,7 @@ import GlassBackground from "../../../components/GlassBackground";
 const BACK_FALLBACK = "/more";
 
 const LOGIN_ITEMS = [
-  { label: "Change Password", icon: "key-outline", route: "/screens/security/change-password" },
+  { label: "Change Password", icon: "key-outline", route: "/screens/security/Password" },
   { label: "Transaction PIN", icon: "keypad-outline", route: "/screens/security/Pin" },
 ];
 
