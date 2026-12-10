@@ -89,4 +89,14 @@ class User extends Authenticatable
         return $this->hasMany(Card::class);
     }
 
+    public function beneficiaries()
+    {
+        return $this->hasMany(Beneficiary::class);
+    }
+
+    public function userNotifications()
+    {
+        return $this->hasMany(UserNotification::class);
+    }
+
 }

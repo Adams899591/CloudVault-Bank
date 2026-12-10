@@ -1,16 +1,5 @@
 <?php
 
-// namespace App\Http\Controllers\User\Card;
-
-// use App\Http\Controllers\Controller;
-// use Illuminate\Http\Request;
-
-// class CardFreezeController extends Controller
-// {
-//     //
-// }
-
-
 namespace App\Http\Controllers\User\Card;
 
 use App\Http\Controllers\Controller;

@@ -18,23 +18,6 @@ class Card extends Model
 
     public const MONTHLY_OPTIONS = [500000, 1000000, 2000000, 5000000, 10000000];
 
-    // protected $fillable = [
-    //     'user_id',
-    //     'account_id',
-    //     'card_holder',
-    //     'brand',
-    //     'card_type',
-    //     'card_number',
-    //     'expiry_month',
-    //     'expiry_year',
-    //     'cvv',
-    //     'status',
-    //     'daily_limit',
-    //     'monthly_limit',
-    //     'online_enabled',
-    //     'international_enabled',
-    // ];
-
     protected $guarded = [];
 
     // never leave the server by accident

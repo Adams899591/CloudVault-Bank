@@ -22,6 +22,7 @@ import StatusBadge from "../../components/cards/StatusBadge";
 import CardDetailsSheet from "../../components/cards/CardDetailsSheet";
 import SpendingLimitsSheet from "../../components/cards/SpendingLimitsSheet";
 import CardSettingsSheet from "../../components/cards/CardSettingsSheet";
+import RemoveCardSheet from "../../components/cards/RemoveCardSheet";
 import api, { errorMessage } from "../../lib/api";
 import { clearSession } from "../../lib/session";
 
@@ -89,6 +90,7 @@ export default function CardsScreen() {
 
   const loaded = useRef(false);
   const noticeTimer = useRef(null);
+  const listRef = useRef(null);
 
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
 
@@ -217,6 +219,25 @@ export default function CardsScreen() {
     setSheet(key);
   };
 
+  const onRemoved = (id) => {
+    const next = cards.filter((c) => c.id !== id);
+    const newIndex = Math.min(index, Math.max(0, next.length - 1));
+    setSheet(null);
+    setCards(next);
+    setIndex(newIndex);
+    requestAnimationFrame(() =>
+      listRef.current?.scrollToOffset({ offset: step * newIndex, animated: false })
+    );
+    showNotice("success", "Card removed");
+  };
+
+  const onAuthError = async () => {
+    setSheet(null);
+    await clearSession();
+    router.replace("/auth/login");
+  };
+
+
   const canFreeze = card && (card.status === "active" || card.status === "frozen");
 
   /* ----- pieces ----- */
@@ -259,6 +280,8 @@ export default function CardsScreen() {
     <View>
       {/* swipe through the cards */}
       <FlatList
+        data={cards}
+        ref={listRef}
         data={cards}
         horizontal
         keyExtractor={(c) => String(c.id)}
@@ -344,6 +367,19 @@ export default function CardsScreen() {
             <Feather name="chevron-right" size={22} color="rgba(255,255,255,0.65)" />
           </Pressable>
         ))}
+
+
+              {/* remove card */}
+      <Pressable
+        onPress={() => openSheet("remove")}
+        className="mx-5 mt-4 h-[52px] flex-row items-center justify-center rounded-2xl border border-[rgba(255,107,107,0.45)] bg-[rgba(255,107,107,0.08)] active:opacity-70"
+      >
+        <MaterialCommunityIcons name="trash-can-outline" size={20} color="#ff6b6b" />
+        <Text className="ml-2 text-[15.5px] font-bold text-[#ff6b6b]">Remove Card</Text>
+      </Pressable>
+
+
+
       </View>
     </View>
   );
@@ -417,6 +453,14 @@ export default function CardsScreen() {
         error={sheetError}
         onSave={saveSettings}
         onClose={() => setSheet(null)}
+      />
+
+      <RemoveCardSheet
+        visible={sheet === "remove"}
+        card={card}
+        onClose={() => setSheet(null)}
+        onRemoved={onRemoved}
+        onAuthError={onAuthError}
       />
 
       <LogoLoader visible={busy} />

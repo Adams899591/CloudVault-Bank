@@ -31,7 +31,7 @@ import {
 /* ---------- CHANGE THESE: your screens ---------- */
 const LOGIN_ROUTE = "/auth/login";
 const PROFILE_ROUTE = "/screens/profile";
-const NOTIFICATIONS_ROUTE = "/notifications";
+const NOTIFICATIONS_ROUTE = "/screens/notifications";
 const TRANSACTIONS_ROUTE = "/transactions";
 
 
@@ -39,7 +39,7 @@ const TRANSACTIONS_ROUTE = "/transactions";
 const ROW_ONE = [
   { label: "Send Money", icon: "arrow-forward", route: "/send-money" },
   { label: "Add Money", icon: "wallet-outline", route: "/add-money" },
-  { label: "Airtime & Data", icon: "phone-portrait-outline", route: "/airtime-data" },
+  { label: "Airtime & Data", icon: "phone-portrait-outline", route: "/screens/airtime" },
   { label: "Pay Bills", icon: "document-text-outline", route: "/bills" },
 ];
 
@@ -171,14 +171,17 @@ function ActionTile({ item, onPress }) {
       >
         <View className="absolute left-3.5 right-3.5 top-0 h-px bg-white/30" />
         <Ionicons name={item.icon} size={28} color="#fff" />
-        <Text
+
+        
+       <Text
           className="mt-2 text-center text-[12px] font-semibold leading-4 text-white"
-          numberOfLines={2}
+          numberOfLines={1}
           adjustsFontSizeToFit
           minimumFontScale={0.85}
         >
           {item.label}
         </Text>
+
       </Pressable>
     </View>
   );

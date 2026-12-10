@@ -91,24 +91,6 @@ class CardController extends Controller
             $month = $expires->format('m');
             $year = $expires->format('Y');
 
-            // return $user->cards()->create([
-            //     'account_id' => MainAccount::for($user->id)->id,
-            //     // 'card_holder' => mb_strtoupper($user->full_name ?? $user->name ?? ''),
-            //     'cardholder_name' => mb_strtoupper($user->full_name ?? $user->name ?? ''),
-            //     'brand' => $data['brand'],
-            //     // 'card_type' => 'virtual',
-            //     "is_virtual" => 'virtual',
-            //     'card_number' => $number,
-            //     'expiry_month' => $month,
-            //     'expiry_year' => $year,
-            //     'cvv' => Card::deriveCvv($number, $month, $year),
-            //     'status' => 'active',
-            //     'daily_limit' => 100000,
-            //     'monthly_limit' => 1000000,
-            //     'online_enabled' => true,
-            //     'international_enabled' => false,
-            // ]);
-
             return $user->cards()->create([
                 'account_id' => MainAccount::for($user->id)->id,
                 'cardholder_name' => mb_strtoupper($user->full_name ?? $user->name ?? ''),

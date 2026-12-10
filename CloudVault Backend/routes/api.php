@@ -20,6 +20,12 @@ use App\Http\Controllers\User\Card\CardDetailsController;
 use App\Http\Controllers\User\Card\CardFreezeController;
 use App\Http\Controllers\User\Card\CardLimitsController;
 use App\Http\Controllers\User\Card\CardSettingsController;
+use App\Http\Controllers\User\Card\CardRemoveController;
+use App\Http\Controllers\User\Airtime\AirtimeOptionsController;
+use App\Http\Controllers\User\Airtime\AirtimePurchaseController;
+use App\Http\Controllers\User\Notification\NotificationController;
+use App\Http\Controllers\User\Transaction\TransactionReceiptController;
+
 
 Route::prefix('auth')->group(function () {
     // Email or account number + password
@@ -34,11 +40,6 @@ Route::prefix('auth')->group(function () {
         Route::post('face-login', [FaceLoginController::class, 'login']);
     });
 });
-
-// // Every other screen's API goes here (normal token only)
-// Route::middleware(['auth:sanctum', 'abilities:access'])->group(function () {
-//     // Route::get('/home', ...);
-// });
 
 
 Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(function () {
@@ -78,5 +79,24 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
         Route::post('{card}/freeze', CardFreezeController::class);
         Route::post('{card}/limits', CardLimitsController::class);
         Route::post('{card}/settings', CardSettingsController::class);
+        Route::delete('{card}', CardRemoveController::class)->middleware('throttle:10,1');
     });
+
+
+    Route::prefix('airtime')->group(function () {
+        Route::get('options', AirtimeOptionsController::class);
+        Route::post('purchase', AirtimePurchaseController::class)->middleware('throttle:10,1');
+    });
+
+    Route::prefix('notifications')->group(function () {
+        Route::get('/', [NotificationController::class, 'index']);
+        Route::post('read-all', [NotificationController::class, 'readAll']);
+        Route::post('{notification}/read', [NotificationController::class, 'read']);
+        Route::delete('{notification}', [NotificationController::class, 'destroy']);
+    });
+
+    Route::get('transactions/{transaction}/receipt', TransactionReceiptController::class);
+
+
+
 }); 

@@ -3,7 +3,6 @@ import { FlatList, Image, StyleSheet } from "react-native";
 
 /* CHANGE THESE: your 4 promo images (best shape: about 1264 x 848) */
 const PROMOS = [
-  // require("../assets/images/promo88-1."),
   require("../../assets/images/promo-1.png"),
   require("../../assets/images/promo-2.jpg"),
   require("../../assets/images/promo-3.png"),

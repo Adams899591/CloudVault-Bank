@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('user_notifications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('transaction_id')->nullable()->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->text('message');
             $table->string('type', 30)->default('general');
