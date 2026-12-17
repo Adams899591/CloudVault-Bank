@@ -23,7 +23,7 @@ const GREEN = "#14d878";
 const SIZE = 110; // the picture
 
 /* your image: pops in, then floats gently. Without an image, a green check is drawn. */
-function SuccessArt() {
+export function SuccessArt() {
   const pop = useSharedValue(0);
   const float = useSharedValue(0);
 
@@ -71,6 +71,7 @@ function SuccessArt() {
     </Animated.View>
   );
 }
+
 
 /*
   "Purchase successful" pop-up.

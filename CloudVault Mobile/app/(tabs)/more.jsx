@@ -9,6 +9,8 @@ import GlassBackground from "../../components/GlassBackground";
 import AppModal from "../../components/AppModal";
 import api from "../../lib/api";
 import { clearSession } from "../../lib/session";
+// import { usePushNotifications } from "../../firebase/pushNotification";
+// import { removePushToken } from "../firebase/pushNotification";
 
 /* ---------- CHANGE THESE: the screens each row opens ---------- */
 const LOGIN_ROUTE = "/auth/login";
@@ -54,11 +56,15 @@ export default function More() {
   const insets = useSafeAreaInsets();
   const [confirmLogout, setConfirmLogout] = useState(false);
 
+    // inside the layout component:
+    // usePushNotifications();
+
   const version = Constants.expoConfig?.version ?? "1.0.0";
 
   const doLogout = async () => {
     setConfirmLogout(false);
     try {
+      // await removePushToken();
       await api.post("/auth/logout"); // revokes the login token on the server
     } catch (e) {
       // even if the request fails, still log out on this phone

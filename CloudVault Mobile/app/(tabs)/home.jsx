@@ -27,6 +27,7 @@ import {
   BalanceSkeleton,
   TransactionRowsSkeleton,
 } from "../../components/home/HomeSkeleton";
+import { usePushNotifications } from "../../firebase/pushNotification";
 
 /* ---------- CHANGE THESE: your screens ---------- */
 const LOGIN_ROUTE = "/auth/login";
@@ -38,7 +39,7 @@ const TRANSACTIONS_ROUTE = "/transactions";
 /* Row 1 and row 2 are separate: removing an item never moves the other row */
 const ROW_ONE = [
   { label: "Send Money", icon: "arrow-forward", route: "/send-money" },
-  { label: "Add Money", icon: "wallet-outline", route: "/add-money" },
+  { label: "Savings", icon: "wallet-outline", route: "/screens/savings" },
   { label: "Airtime & Data", icon: "phone-portrait-outline", route: "/screens/airtime" },
   { label: "Pay Bills", icon: "document-text-outline", route: "/bills" },
 ];
@@ -281,6 +282,9 @@ export default function Home() {
 
   const firstLoad = !summary; // true only until the first data arrives
 
+  // this function is called when the app is opened from a push notification (foreground or background)
+  usePushNotifications();
+
   // remember if the user hid the balance
   useEffect(() => {
     SecureStore.getItemAsync(HIDE_KEY)
@@ -299,7 +303,7 @@ export default function Home() {
       setSummary(s.data);     
       setTxns(t.data.transactions);
 
-            console.log(JSON.stringify(t.data.transactions, null, 2));
+            // console.log(JSON.stringify(t.data.transactions, null, 2));
       setError("");
     } catch (e) {
       if (e.response?.status === 401) {

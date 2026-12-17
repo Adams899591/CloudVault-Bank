@@ -235,7 +235,6 @@ export default function NotificationsScreen() {
             renderSectionHeader={({ section }) => (
               <Text className="mb-2.5 mt-2 text-[13.5px] font-bold text-white/60">{section.title}</Text>
             )}
-            // renderItem={({ item }) => <NotificationRow item={item} onPress={onPressItem} />}
             renderItem={({ item }) => (
               <NotificationRow
                 item={item}

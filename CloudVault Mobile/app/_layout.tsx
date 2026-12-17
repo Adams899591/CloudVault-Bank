@@ -6,6 +6,7 @@ import { UserContext } from "../context/UserContext";
 import { SafeAreaProvider} from "react-native-safe-area-context";
 import * as Updates from 'expo-updates';
 import TopLoader from "../components/TopLoader";
+import { checkForAppUpdate } from "../updates/inAppUpdate";
 
 export default function RootLayout() {
 
@@ -34,6 +35,14 @@ export default function RootLayout() {
 
   useEffect(() => {
     onCheckForUpdates();
+  }, []);
+
+
+
+
+  // inside your root layout component:
+  useEffect(() => {
+    checkForAppUpdate();
   }, []);
 
 

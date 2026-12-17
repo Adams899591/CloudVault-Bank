@@ -91,12 +91,22 @@ const ROWS = [
   Small number pad. The key height adapts to the phone's screen so
   everything fits without scrolling (between 38 and 50).
 */
-export function CompactPinPad({ onPress, onDelete, disabled = false }) {
+
+
+export function CompactPinPad({ onPress, onDelete, disabled = false, reserve = 410 }) {
   const { height } = useWindowDimensions();
 
-  // about 410 of the sheet is the heading, summary, PIN boxes and button
-  const room = height * 0.9 - 410;
+  // "reserve" is the height of everything else in the sheet (heading, summary, PIN boxes, button)
+  const room = height * 0.9 - reserve;
   const keyH = Math.max(38, Math.min(50, Math.floor(room / 4) - 8));
+  
+// export function CompactPinPad({ onPress, onDelete, disabled = false }) {
+//   const { height } = useWindowDimensions();
+
+//   // about 410 of the sheet is the heading, summary, PIN boxes and button
+//   const room = height * 0.9 - 410;
+//   const keyH = Math.max(38, Math.min(50, Math.floor(room / 4) - 8));
+
 
   const tap = (k) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);

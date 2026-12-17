@@ -25,6 +25,13 @@ use App\Http\Controllers\User\Airtime\AirtimeOptionsController;
 use App\Http\Controllers\User\Airtime\AirtimePurchaseController;
 use App\Http\Controllers\User\Notification\NotificationController;
 use App\Http\Controllers\User\Transaction\TransactionReceiptController;
+use App\Http\Controllers\User\Push\PushTokenController;
+use App\Http\Controllers\User\Savings\SavingsHistoryController;
+use App\Http\Controllers\User\Savings\SavingsIndexController;
+use App\Http\Controllers\User\Savings\SavingsShowController;
+use App\Http\Controllers\User\Savings\SavingsStatusController;
+use App\Http\Controllers\User\Savings\SavingsStoreController;
+use App\Http\Controllers\User\Savings\SavingsWithdrawController;
 
 
 Route::prefix('auth')->group(function () {
@@ -44,14 +51,14 @@ Route::prefix('auth')->group(function () {
 
 Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(function () {
 
-    // Home Section
+    // Home Route
     Route::prefix('home')->group(function () {
         Route::get('summary', SummaryController::class);
         Route::get('recent-transactions', RecentTransactionsController::class);
     });
 
 
-    // Security Section
+    // Security Route
     Route::prefix('security')->group(function () {
         Route::get('biometrics', BiometricStatusController::class);
         Route::post('fingerprint/enable', [FingerprintController::class, 'enable']);
@@ -63,7 +70,7 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
         Route::post('password', [PasswordController::class, 'update'])->middleware('throttle:5,1');
     });
 
-    //  Profile Section
+    //  Profile Route
     Route::prefix('profile')->group(function () {
         Route::get('/', ProfileController::class);
         Route::post('photo', [ProfilePhotoController::class, 'store'])->middleware('throttle:10,1');
@@ -83,11 +90,13 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
     });
 
 
+    // Airtime Route
     Route::prefix('airtime')->group(function () {
         Route::get('options', AirtimeOptionsController::class);
         Route::post('purchase', AirtimePurchaseController::class)->middleware('throttle:10,1');
     });
 
+    // Notifications Route
     Route::prefix('notifications')->group(function () {
         Route::get('/', [NotificationController::class, 'index']);
         Route::post('read-all', [NotificationController::class, 'readAll']);
@@ -95,7 +104,22 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
         Route::delete('{notification}', [NotificationController::class, 'destroy']);
     });
 
+    // Savings Route
+    Route::prefix('savings')->group(function () {
+        Route::get('/', SavingsIndexController::class);
+        Route::get('history', SavingsHistoryController::class);
+        Route::post('/', SavingsStoreController::class)->middleware('throttle:10,1');
+        Route::get('{plan}', SavingsShowController::class)->whereNumber('plan');
+        Route::post('{plan}/withdraw', SavingsWithdrawController::class)->middleware('throttle:10,1');
+        Route::post('{plan}/pause', [SavingsStatusController::class, 'pause']);
+        Route::post('{plan}/resume', [SavingsStatusController::class, 'resume']);
+        Route::post('{plan}/cancel', [SavingsStatusController::class, 'cancel'])->middleware('throttle:10,1');
+    });
+
+    // All this uses the user prefix 
     Route::get('transactions/{transaction}/receipt', TransactionReceiptController::class);
+    Route::post('push-token', [PushTokenController::class, 'store']);
+    Route::delete('push-token', [PushTokenController::class, 'destroy']);
 
 
 

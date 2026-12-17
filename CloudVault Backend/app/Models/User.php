@@ -99,4 +99,9 @@ class User extends Authenticatable
         return $this->hasMany(UserNotification::class);
     }
 
+    public function savingsPlans()
+    {
+        return $this->hasMany(SavingsPlan::class);
+    }
+
 }

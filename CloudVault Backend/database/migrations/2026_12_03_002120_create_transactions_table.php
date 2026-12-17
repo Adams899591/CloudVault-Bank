@@ -36,6 +36,7 @@ return new class extends Migration
             // airtime / data purchases
             $table->foreignId('mobile_network_id')->nullable()->constrained();
             $table->foreignId('data_plan_id')->nullable()->constrained();
+            $table->foreignId('savings_plan_id')->nullable()->constrained('savings_plans')->nullOnDelete();
             $table->string('phone_number', 20)->nullable();
 
             $table->json('meta')->nullable();                          // bill provider, electricity token, etc.
@@ -45,7 +46,7 @@ return new class extends Migration
             $table->index(['status', 'created_at']);
         });
     }
-
+// 2026_12_10_202622_create_savings_plans_table.php
     /**
      * Reverse the migrations.
      */
