@@ -16,6 +16,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Models\Beneficiary;
 
 class TransferController extends Controller
 {
@@ -76,6 +77,12 @@ class TransferController extends Controller
         return response()->json([
             'account_name' => strtoupper($account->account_name),
             'bank_name' => $account->bank?->name,
+            // already in the user's saved beneficiaries? (the screen then hides the save tick)
+            'saved' => $request->user()->beneficiaries()
+                ->where('type', 'bank')
+                ->where('bank_id', $account->bank_id)
+                ->where('account_number', $account->account_number)
+                ->exists(),
         ]);
     }
 
@@ -92,6 +99,7 @@ class TransferController extends Controller
             'idempotency_key' => ['required', 'string', 'max:100'],
             'auth' => ['nullable', 'in:biometric'],
             'pin' => ['required_without:auth', 'nullable', 'digits:4'],
+            'save_beneficiary' => ['nullable', 'boolean'],
         ]);
 
         $amount = round((float) $data['amount'], 2);
@@ -114,7 +122,10 @@ class TransferController extends Controller
         $narration = trim((string) ($data['narration'] ?? '')) ?: null;
         $key = $data['idempotency_key'];
 
-        $result = DB::transaction(function () use ($user, $senderId, $receiver, $amount, $narration, $key, $request) {
+        $saveBeneficiary = (bool) ($data['save_beneficiary'] ?? false);
+
+        $result = DB::transaction(function () use ($user, $senderId, $receiver, $amount, $narration, $key, $request, $saveBeneficiary) {
+        // $result = DB::transaction(function () use ($user, $senderId, $receiver, $amount, $narration, $key, $request) {
             // lock both accounts, always the lower id first, so two transfers can never block each other
             $accounts = Account::whereIn('id', [$senderId, $receiver->id])->orderBy('id')->lockForUpdate()->get()->keyBy('id');
             $sender = $accounts[$senderId];
@@ -181,6 +192,14 @@ class TransferController extends Controller
             ]);
 
             $naira = '₦'.number_format($amount, 2);
+
+            // "Save as Beneficiary" was ticked: keep this account for next time (never twice)
+            if ($saveBeneficiary) {
+                Beneficiary::firstOrCreate(
+                    ['user_id' => $user->id, 'type' => 'bank', 'bank_id' => $receiver->bank_id, 'account_number' => $to->account_number],
+                    ['account_name' => $recipientName, 'nickname' => $recipientName]
+                );
+            }
 
             // debit alert for the sender (the push is sent automatically by the model)
             UserNotification::create([

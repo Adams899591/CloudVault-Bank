@@ -33,22 +33,22 @@ import { usePushNotifications } from "../../firebase/pushNotification";
 const LOGIN_ROUTE = "/auth/login";
 const PROFILE_ROUTE = "/screens/profile";
 const NOTIFICATIONS_ROUTE = "/screens/notifications";
-const TRANSACTIONS_ROUTE = "/transactions";
+const TRANSACTIONS_ROUTE = "/screens/transactions";
 
 
 /* Row 1 and row 2 are separate: removing an item never moves the other row */
 const ROW_ONE = [
-  { label: "Send Money", icon: "arrow-forward", route: "/send-money" },
+  { label: "Send Money", icon: "arrow-forward", route: "/screens/transactions" },
   { label: "Savings", icon: "wallet-outline", route: "/screens/savings" },
   { label: "Airtime & Data", icon: "phone-portrait-outline", route: "/screens/airtime" },
   { label: "Pay Bills", icon: "document-text-outline", route: "/bills" },
 ];
 
 const ROW_TWO = [
-  { label: "QR Transfer", icon: "qr-code-outline", route: "/qr-transfer" },
-  { label: "Beneficiaries", icon: "people-outline", route: "/beneficiaries" },
-  { label: "Cards", icon: "card-outline", route: "/cards" },
-  { label: "Support", icon: "headset-outline", route: "/support" },
+  { label: "QR Transfer", icon: "qr-code-outline", route: "/screens/qr" },
+  { label: "Beneficiaries", icon: "people-outline", route: "/screens/beneficiaries" },
+  { label: "Cards", icon: "card-outline", route: "/screens/card" },
+  { label: "Support", icon: "headset-outline", route: "/screens/support" },
 ];
 
 const GREEN = "#14d878";

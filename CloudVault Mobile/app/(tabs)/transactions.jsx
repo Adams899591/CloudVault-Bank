@@ -15,6 +15,7 @@ import BankLogo from "../../components/transfer/BankLogo";
 import BankSheet from "../../components/transfer/BankSheet";
 import ConfirmSheet from "../../components/transfer/ConfirmSheet";
 import TransferSkeleton from "../../components/transfer/TransferSkeleton";
+import { takePickedBeneficiary } from "../../components/transfer/beneficiaryPick";
 import { AMBER, MINT, QUICK, groupDigits, makeKey, money } from "../../components/transfer/transferUtils";
 import api, { errorMessage } from "../../lib/api";
 import { clearSession } from "../../lib/session";
@@ -46,6 +47,8 @@ export default function TransferScreen() {
   const [lookup, setLookup] = useState({ state: "idle" }); // idle | checking | ok | error
   const [amount, setAmount] = useState("");
   const [narration, setNarration] = useState("");
+  const [saveBen, setSaveBen] = useState(false); // tick "Save as Beneficiary"
+  const [incoming, setIncoming] = useState(null); // a beneficiary picked on the other screen
 
   const [bankOpen, setBankOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -88,11 +91,40 @@ export default function TransferScreen() {
     }
   }, []);
 
-  useFocusEffect(
+  // useFocusEffect(
+  //   useCallback(() => {
+  //     load();
+  //   }, [load])
+  // );
+    useFocusEffect(
     useCallback(() => {
+      const picked = takePickedBeneficiary();
+      if (picked) setIncoming(picked);
       load();
     }, [load])
   );
+
+  /* a beneficiary was chosen on the Beneficiaries screen: fill the bank and the account number */
+  useEffect(() => {
+    if (!incoming || !data) return;
+
+    if (incoming.bank_id === data.cloudvault_bank_id) {
+      setMode("internal");
+    } else {
+      setMode("other");
+      setBank(
+        data.banks.find((b) => b.id === incoming.bank_id) || {
+          id: incoming.bank_id,
+          name: incoming.bank_name,
+          logo_url: incoming.logo_url,
+        }
+      );
+    }
+    setAccountNumber(incoming.account_number || "");
+    setSaveBen(false);
+    setNotice("");
+    setIncoming(null);
+  }, [incoming, data]);
 
   /* ----- values from the form ----- */
 
@@ -124,7 +156,8 @@ export default function TransferScreen() {
           { silent: true }
         );
         if (id === lookupId.current) {
-          setLookup({ state: "ok", name: res.data.account_name, bank: res.data.bank_name });
+          // setLookup({ state: "ok", name: res.data.account_name, bank: res.data.bank_name });
+          setLookup({ state: "ok", name: res.data.account_name, bank: res.data.bank_name, saved: !!res.data.saved });
           Haptics.selectionAsync();
         }
       } catch (e) {
@@ -170,6 +203,7 @@ export default function TransferScreen() {
     setAccountNumber("");
     setAmount("");
     setNarration("");
+    setSaveBen(false);
     setLookup({ state: "idle" });
     setNotice("");
     attemptKey.current = makeKey();
@@ -189,6 +223,7 @@ export default function TransferScreen() {
       account_number: accountNumber,
       amount: amountNum,
       narration: narration.trim() || null,
+      save_beneficiary: saveBen && !lookup.saved,
       idempotency_key: attemptKey.current,
       ...(auth.biometric ? { auth: "biometric" } : { pin: auth.pin }),
     };
@@ -329,7 +364,21 @@ export default function TransferScreen() {
           </View>
         )}
 
-        <Label>Account Number</Label>
+        {/* <Label>Account Number</Label> */}
+        <View className="mb-2 flex-row items-center justify-between">
+          <Text className="text-[13.5px] text-white/60">Account Number</Text>
+          <Pressable
+            onPress={() => router.push("/screens/beneficiaries")}
+            hitSlop={8}
+            className="flex-row items-center rounded-full border border-[rgba(52,230,160,0.45)] bg-[rgba(52,230,160,0.1)] px-3 py-1 active:opacity-70"
+          >
+            <MaterialCommunityIcons name="account-multiple-outline" size={15} color={MINT} />
+            <Text className="ml-1.5 text-[12px] font-bold" style={{ color: MINT }}>
+              Select Beneficiary
+            </Text>
+          </Pressable>
+        </View>
+
         <TextInput
           value={accountNumber}
           onChangeText={(t) => setAccountNumber(t.replace(/\D/g, "").slice(0, 10))}
@@ -392,7 +441,28 @@ export default function TransferScreen() {
             className="h-[52px] rounded-xl border border-white/15 bg-white/10 px-4 text-[16px] font-medium text-white"
           />
         </View>
-      </View>
+
+       {/* same tick as the airtime page; hidden once the account is already saved */}
+        {lookup.state === "ok" &&
+          (lookup.saved ? (
+            <View className="mt-4 flex-row items-center self-start">
+              <Feather name="check-circle" size={18} color={MINT} />
+              <Text className="ml-2.5 text-[14px] text-white/75">Saved in your beneficiaries</Text>
+            </View>
+          ) : (
+            <Pressable onPress={() => setSaveBen((v) => !v)} className="mt-4 flex-row items-center self-start active:opacity-70">
+              <View
+                className={`h-[20px] w-[20px] items-center justify-center rounded-[5px] border ${
+                  saveBen ? "border-[#14d878] bg-[#14d878]" : "border-white/40"
+                }`}
+              >
+                {saveBen && <Feather name="check" size={14} color="#fff" />}
+              </View>
+              <Text className="ml-2.5 text-[14px] text-white/75">Save as Beneficiary</Text>
+            </Pressable>
+          ))}
+
+       </View> 
 
       {!!notice && (
         <Animated.View
@@ -454,7 +524,16 @@ export default function TransferScreen() {
       >
         {/* header: a tab has no back arrow. The scan button opens the QR screens. */}
         <View className="mb-5 flex-row items-center">
-          <View className="h-10 w-10" />
+          {/* <View className="h-10 w-10" /> */}
+        <Pressable
+            onPress={() => router.push("/screens/transactions")}
+            hitSlop={10}
+            className="h-10 w-10 items-center justify-center rounded-full bg-white/10 active:opacity-70"
+            accessibilityLabel="Transaction history"
+          >
+            <MaterialCommunityIcons name="history" size={22} color="#fff" />
+          </Pressable>
+
           <Text className="flex-1 text-center text-[19px] font-bold text-white">Send Money</Text>
           <Pressable
             onPress={() => router.push("/screens/qr")}

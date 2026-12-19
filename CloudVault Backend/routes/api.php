@@ -34,6 +34,8 @@ use App\Http\Controllers\User\Savings\SavingsStoreController;
 use App\Http\Controllers\User\Savings\SavingsWithdrawController;
 use App\Http\Controllers\User\Transfer\QrController;
 use App\Http\Controllers\User\Transfer\TransferController;
+use App\Http\Controllers\User\Transaction\TransactionHistoryController;
+use App\Http\Controllers\User\Transfer\BeneficiaryController;
 
 
 Route::prefix('auth')->group(function () {
@@ -122,6 +124,8 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
         Route::get('options', [TransferController::class, 'options']);
         Route::post('lookup', [TransferController::class, 'lookup'])->middleware('throttle:30,1');
         Route::post('/', [TransferController::class, 'store'])->middleware('throttle:10,1');
+            Route::get('beneficiaries', [BeneficiaryController::class, 'index']);
+    Route::delete('beneficiaries/{beneficiary}', [BeneficiaryController::class, 'destroy']);
     });
 
     Route::prefix('qr')->group(function () {
@@ -135,6 +139,7 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
 
     // All this uses the user prefix 
     Route::get('transactions/{transaction}/receipt', TransactionReceiptController::class);
+    Route::get('transaction-history', TransactionHistoryController::class);
     Route::post('push-token', [PushTokenController::class, 'store']);
     Route::delete('push-token', [PushTokenController::class, 'destroy']);
 
