@@ -62,7 +62,10 @@
         {
           "faceIDPermission": "Allow CloudVault Bank to use Face ID to log you in."
         }
-      ]
+      ],
+      ["expo-camera", { "cameraPermission": "CloudVault uses the camera to scan QR codes." }],
+      ["expo-image-picker", { "photosPermission": "CloudVault reads a picture of a QR code from your gallery." }],
+      ["expo-media-library", { "savePhotosPermission": "CloudVault saves QR codes to your gallery." }]
     ],
     "experiments": {
       "typedRoutes": true,

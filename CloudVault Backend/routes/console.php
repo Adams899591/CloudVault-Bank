@@ -12,3 +12,4 @@ Artisan::command('inspire', function () {
 
 
 Schedule::command('savings:run')->everyMinute()->withoutOverlapping();
+Schedule::command('qr:expire')->everyMinute()->withoutOverlapping();

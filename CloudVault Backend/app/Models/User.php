@@ -104,4 +104,9 @@ class User extends Authenticatable
         return $this->hasMany(SavingsPlan::class);
     }
 
+    public function qrTransfers()
+    {
+        return $this->hasMany(QrTransfer::class);
+    }
+
 }

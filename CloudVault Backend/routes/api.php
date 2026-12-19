@@ -32,6 +32,8 @@ use App\Http\Controllers\User\Savings\SavingsShowController;
 use App\Http\Controllers\User\Savings\SavingsStatusController;
 use App\Http\Controllers\User\Savings\SavingsStoreController;
 use App\Http\Controllers\User\Savings\SavingsWithdrawController;
+use App\Http\Controllers\User\Transfer\QrController;
+use App\Http\Controllers\User\Transfer\TransferController;
 
 
 Route::prefix('auth')->group(function () {
@@ -114,6 +116,21 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
         Route::post('{plan}/pause', [SavingsStatusController::class, 'pause']);
         Route::post('{plan}/resume', [SavingsStatusController::class, 'resume']);
         Route::post('{plan}/cancel', [SavingsStatusController::class, 'cancel'])->middleware('throttle:10,1');
+    });
+ 
+    Route::prefix('transfer')->group(function () {
+        Route::get('options', [TransferController::class, 'options']);
+        Route::post('lookup', [TransferController::class, 'lookup'])->middleware('throttle:30,1');
+        Route::post('/', [TransferController::class, 'store'])->middleware('throttle:10,1');
+    });
+
+    Route::prefix('qr')->group(function () {
+        Route::post('generate', [QrController::class, 'generate'])->middleware('throttle:10,1');
+        Route::post('resolve', [QrController::class, 'resolve'])->middleware('throttle:30,1');
+        Route::post('claim', [QrController::class, 'claim'])->middleware('throttle:10,1');
+        Route::get('{code}', [QrController::class, 'show']);
+        Route::post('{code}/refresh', [QrController::class, 'refresh'])->middleware('throttle:10,1');
+        Route::post('{code}/cancel', [QrController::class, 'cancel'])->middleware('throttle:10,1');
     });
 
     // All this uses the user prefix 

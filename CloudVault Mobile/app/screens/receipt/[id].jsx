@@ -11,6 +11,7 @@ import Animated, { FadeIn } from "react-native-reanimated";
 import GlassBackground from "../../../components/GlassBackground";
 import ReceiptCard from "../../../components/receipt/ReceiptCard";
 import ReceiptSkeleton from "../../../components/receipt/ReceiptSkeleton";
+import TransferReceiptCard from "../../../components/receipt/TransferReceiptCard";
 import api, { errorMessage } from "../../../lib/api";
 import { clearSession } from "../../../lib/session";
 
@@ -147,27 +148,11 @@ export default function ReceiptScreen() {
           <View>
             {/* collapsable={false} lets the phone take a picture of exactly this view */}
             <View ref={cardRef} collapsable={false}>
-              <ReceiptCard receipt={receipt} />
+              {/* <ReceiptCard receipt={receipt} /> */}
+              {receipt.type === "transfer" ? <TransferReceiptCard receipt={receipt} /> : <ReceiptCard receipt={receipt} />}
             </View>
 
             <View className="mt-3 min-h-[22px] items-center justify-center">
-              {/* {notice && (
-                <Animated.View entering={FadeIn.duration(150)} className="flex-row items-center">
-                  <Feather
-                    name={notice.type === "success" ? "check-circle" : "alert-circle"}
-                    size={15}
-                    color={notice.type === "success" ? "#34e6a0" : "#ff8a8a"}
-                  />
-                  <Text
-                    className={`ml-1.5 text-[13px] font-semibold ${
-                      notice.type === "success" ? "text-[#34e6a0]" : "text-[#ff8a8a]"
-                    }`}
-                  >
-                    {notice.text}
-                  </Text>
-                </Animated.View>
-              )} */}
-
              {notice && (
               <View className="mt-2 items-center justify-center">
                 <Animated.View entering={FadeIn.duration(150)} className="flex-row items-center">

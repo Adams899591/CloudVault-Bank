@@ -53,13 +53,21 @@ export default function SegmentToggle({ options, value, onChange }) {
           }}
           className="flex-1 items-center justify-center"
         >
-          <Text
-            className={`text-[15px] ${
-              o.key === value ? "font-extrabold text-white" : "font-semibold text-white/65"
-            }`}
-          >
-            {o.label}
-          </Text>
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
+          className={`text-[15px] ${
+            o.key === value ? "font-extrabold text-white" : "font-semibold text-white/65"
+          }`}
+        >
+          {o.label}
+        </Text>
+
+
+
+
+
         </Pressable>
       ))}
     </View>

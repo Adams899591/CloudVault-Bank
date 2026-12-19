@@ -1,33 +1,4 @@
 <?php
-
-// namespace Database\Seeders;
-
-// use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-// use Illuminate\Database\Seeder;
-
-// class DatabaseSeeder extends Seeder
-// {
-//     use WithoutModelEvents;
-
-//     /**
-//      * Seed the application's database.
-//      */
-//     public function run(): void
-//     {
-//         // User::factory(10)->create();
-
-//         User::factory()->create([
-//             'name' => 'Test User',
-//             'email' => 'test@example.com',
-//         ]);
-//     }
-// }
-
-
-
-
-
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
@@ -85,15 +56,18 @@ class DatabaseSeeder extends Seeder
         $banks = [
             ['Access Bank',     '044', 'images/banks/access.png'],
             ['GTBank',          '058', 'images/banks/gtbank.jpeg'],
-            ['Zenith Bank',     '057', 'images/banks/zenith.png'],
-            ['First Bank',      '011', 'images/banks/first-bank.png'],
+            ['Zenith Bank',     '057', 'images/banks/zenith.jpg'],
+            ['First Bank',      '011', 'images/banks/first.png'],
             ['UBA',             '033', 'images/banks/uba.jpeg'],
             ['Fidelity Bank',   '070', 'images/banks/fidelity.jpg'],
-            ['Stanbic IBTC',    '221', 'images/banks/Stanbic.png'],
+            ['Stanbic IBTC',    '221', 'images/banks/Stanbic.jpg'],
             ['Sterling Bank',   '232', 'images/banks/sterling.jpeg'],
-            ['Wema Bank',       '035', 'images/banks/wema.png'],
+            ['Wema Bank',       '035', 'images/banks/wema.jpeg'],
             ['FCMB',            '214', 'images/banks/fcmb.png'],
             ['CloudVault Bank', '999', 'images/banks/cloudvault.png'],
+            ['Moniepoint',      '502', 'images/banks/moniepoint.jpg'],
+            ['Opay',            '701', 'images/banks/opay.png'],
+            ['Polaries',        '401', 'images/banks/polaries.png'],
         ];
 
         $bankIds = [];   // bank code => bank id

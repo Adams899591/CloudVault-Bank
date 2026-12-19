@@ -406,7 +406,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: 12,
     borderRadius: 12,
-    backgroundColor: "rgba(255,255,255,0.06)",
+    backgroundColor: "rgba(255,255,255,0.06)", 
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.16)",
   },
