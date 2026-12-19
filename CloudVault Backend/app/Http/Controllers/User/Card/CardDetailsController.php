@@ -1,17 +1,5 @@
 <?php
 
-// namespace App\Http\Controllers\User\Card;
-
-// use App\Http\Controllers\Controller;
-// use Illuminate\Http\Request;
-
-// class CardDetailsController extends Controller
-// {
-//     //
-// }
-
-
-
 namespace App\Http\Controllers\User\Card;
 
 use App\Http\Controllers\Concerns\VerifiesTransactionPin;

@@ -30,7 +30,7 @@ return new class extends Migration
             $table->decimal('amount', 15, 2);
             $table->decimal('fee', 15, 2)->default(0);
             $table->text('description')->nullable();                   // narration / note
-            $table->string('status', 20)->default('pending');          // pending, successful, failed
+            $table->string('status', 20)->default('pending');          // pending,  successful, failed
             $table->string('failure_code', 50)->nullable();            // e.g. ERR_NET_TIMEOUT
 
             // airtime / data purchases

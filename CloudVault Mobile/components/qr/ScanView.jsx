@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { Camera, CameraView, scanFromURLAsync, useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
 import * as Haptics from "expo-haptics";
 
@@ -15,6 +15,14 @@ import api, { errorMessage } from "../../lib/api";
 const SHEET_DELAY = 350;
 const BOX_HEIGHT = 300;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Reads a QR code from a picture. In current expo-camera this is a stand-alone function;
+// older versions kept it on Camera, so both are tried.
+const scanImage = (uri) => {
+  if (typeof scanFromURLAsync === "function") return scanFromURLAsync(uri, ["qr"]);
+  if (typeof Camera?.scanFromURLAsync === "function") return Camera.scanFromURLAsync(uri, ["qr"]);
+  return CameraView.scanFromURLAsync(uri, ["qr"]);
+};
 
 /*
   The "Scan Code" half of the QR screen.
@@ -100,7 +108,7 @@ export default function ScanView({ active, torch, onClaimed, onAuthError }) {
 
     locked.current = true;
     try {
-      const found = await CameraView.scanFromURLAsync(picked.assets[0].uri, ["qr"]);
+      const found = await scanImage(picked.assets[0].uri);
       if (!found?.length) {
         setProblem({
           title: "No QR code found",
@@ -110,6 +118,7 @@ export default function ScanView({ active, torch, onClaimed, onAuthError }) {
       }
       resolve(String(found[0].data));
     } catch (e) {
+      console.warn("QR image scan failed:", e);
       setProblem({ title: "No QR code found", message: "We could not read that picture. Try another one." });
     }
   };

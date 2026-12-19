@@ -13,11 +13,11 @@ const PANEL_W = 76;
 
 // Edit the hrefs to match your own screens
 const ITEMS = [
-  { label: "Send Money", icon: "send", href: "/send-money" },
-  { label: "QR Transfer", icon: "grid", href: "/qr-transfer" },
-  { label: "Airtime", icon: "smartphone", href: "/airtime-data" },
-  { label: "Bills", icon: "zap", href: "/bills" },
-  { label: "Beneficiaries", icon: "users", href: "/beneficiaries" },
+  { label: "Send Money", icon: "send", href: "/transactions" },
+  { label: "QR Transfer", icon: "grid", href: "/screens/qr" },
+  { label: "Airtime", icon: "smartphone", href: "/screens/airtime" },
+  { label: "Bills", icon: "zap", href: "/screens/bills" },
+  { label: "Beneficiaries", icon: "users", href: "/screens/beneficiaries" },
   { label: "Support", icon: "message-circle", href: "/support" },
 ];
 

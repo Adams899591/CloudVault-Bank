@@ -53,14 +53,21 @@ class RecentTransactionsController extends Controller
 
     private function title(object $t, string $direction): string
     {
+        $in = $direction === 'credit';
+
         return match (true) {
-            $t->type === 'transfer'      => $direction === 'credit' ? 'Transfer Received' : 'Transfer Sent',
-            $t->type === 'deposit'       => $t->category === 'salary' ? 'Salary' : 'Deposit',
-            $t->type === 'withdrawal'    => 'Withdrawal',
-            in_array($t->type, ['airtime', 'data'], true) => 'Airtime & Data',
-            $t->type === 'bill'          => 'Utility Bill',
-            $t->type === 'card_purchase' => $t->category === 'shopping' ? 'Shopping' : 'Card Purchase',
-            default                      => ucfirst(str_replace('_', ' ', $t->type)),
+            $t->category === 'transfer'           => $in ? 'Transfer Received' : 'Transfer Sent',
+            $t->category === 'qr_transfer'        => $in ? 'QR Transfer Received' : 'QR Transfer Sent',
+            $t->category === 'savings_deposit'    => 'Savings Deposit',
+            $t->category === 'savings_withdrawal' => 'Savings Withdrawal',
+            $t->category === 'airtime'            => 'Airtime Purchase',
+            $t->category === 'data'               => 'Data Purchase',
+            $t->type === 'deposit'                => $t->category === 'salary' ? 'Salary' : 'Deposit',
+            $t->type === 'withdrawal'             => 'Withdrawal',
+            $t->type === 'bill'                   => 'Utility Bill',
+            $t->type === 'card_purchase'          => $t->category === 'shopping' ? 'Shopping' : 'Card Purchase',
+            default                               => ucfirst(str_replace('_', ' ', (string) $t->type)),
         };
     }
+
 }

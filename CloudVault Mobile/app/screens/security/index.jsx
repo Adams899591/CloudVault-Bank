@@ -16,12 +16,12 @@ const LOGIN_ITEMS = [
 
 const BIOMETRIC_ITEMS = [
   { label: "Fingerprint Login", icon: "fingerprint", mci: true, route: "/screens/security/Fingerprint" },
-  { label: "Face Unlock", icon: "face-recognition", mci: true, route: "/screens/security/face" },
+  // { label: "Face Unlock", icon: "face-recognition", mci: true, route: "/screens/security/face" },
 ];
 
-const IDENTITY_ITEMS = [
-  { label: "BVN Verification", icon: "shield-checkmark-outline", route: "/screens/security/bvn" },
-];
+// const IDENTITY_ITEMS = [
+//   { label: "BVN Verification", icon: "shield-checkmark-outline", route: "/screens/security/bvn" },
+// ];
 
 function MenuRow({ item, last, onPress }) {
   return (
@@ -84,7 +84,7 @@ export default function Security() {
 
         <Section title="Password & PIN" items={LOGIN_ITEMS} onPress={(r) => router.push(r)} />
         <Section title="Biometrics" items={BIOMETRIC_ITEMS} onPress={(r) => router.push(r)} />
-        <Section title="Identity" items={IDENTITY_ITEMS} onPress={(r) => router.push(r)} />
+        {/* <Section title="Identity" items={IDENTITY_ITEMS} onPress={(r) => router.push(r)} /> */}
       </ScrollView>
     </GlassBackground>
   );

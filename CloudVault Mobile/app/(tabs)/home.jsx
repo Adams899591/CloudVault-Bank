@@ -38,10 +38,10 @@ const TRANSACTIONS_ROUTE = "/screens/transactions";
 
 /* Row 1 and row 2 are separate: removing an item never moves the other row */
 const ROW_ONE = [
-  { label: "Send Money", icon: "arrow-forward", route: "/screens/transactions" },
+  { label: "Transactions", icon: "arrow-forward", route: "/screens/transactions" },
   { label: "Savings", icon: "wallet-outline", route: "/screens/savings" },
   { label: "Airtime & Data", icon: "phone-portrait-outline", route: "/screens/airtime" },
-  { label: "Pay Bills", icon: "document-text-outline", route: "/bills" },
+  { label: "Pay Bills", icon: "document-text-outline", route: "/screens/bills" },
 ];
 
 const ROW_TWO = [
@@ -221,7 +221,7 @@ function TxRow({ tx, last }) {
           {shortDate(tx.created_at)}
           {tx.description ? ` • ${tx.description}` : ""}
         </Text>
-        {tx.status !== "successful" && (
+        {tx.status !== "completed" && (
           <Text style={[styles.txStatus, tx.status === "failed" && { color: "#ff8f8f" }]}>
             {tx.status === "failed" ? "Failed" : "Pending"}
           </Text>
