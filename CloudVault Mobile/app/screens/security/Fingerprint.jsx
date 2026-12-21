@@ -451,21 +451,6 @@ export default function FingerprintScreen() {
                 />
               </Panel>
 
-              <Panel className="mt-4">
-                <Pressable
-                  onPress={() => router.push("/screens/security/pin")}
-                  className="flex-row items-center px-4 py-4 active:opacity-70"
-                >
-                  <View className="h-10 w-10 items-center justify-center rounded-full bg-white/10">
-                    <MaterialCommunityIcons name="lock-outline" size={21} color="#fff" />
-                  </View>
-                  <Text className="ml-3 flex-1 text-[15.5px] font-semibold text-white">
-                    Change App PIN
-                  </Text>
-                  <Feather name="chevron-right" size={20} color="rgba(255,255,255,0.6)" />
-                </Pressable>
-              </Panel>
-
               <View className="flex-1" />
 
               <Pressable

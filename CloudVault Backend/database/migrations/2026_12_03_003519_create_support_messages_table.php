@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('role', 10);                                // user, assistant
-            $table->text('message');
+            $table->text('message')->nullable();
+            $table->string('image_path')->nullable();
             $table->timestamps();
 
             $table->index(['user_id', 'created_at']);

@@ -18,7 +18,7 @@ const ITEMS = [
   { label: "Airtime", icon: "smartphone", href: "/screens/airtime" },
   { label: "Bills", icon: "zap", href: "/screens/bills" },
   { label: "Beneficiaries", icon: "users", href: "/screens/beneficiaries" },
-  { label: "Support", icon: "message-circle", href: "/support" },
+  { label: "Support", icon: "message-circle", href: "/screens/support" },
 ];
 
 export default function SideQuickMenu() {

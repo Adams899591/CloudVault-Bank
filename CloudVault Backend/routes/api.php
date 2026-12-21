@@ -36,6 +36,7 @@ use App\Http\Controllers\User\Transfer\QrController;
 use App\Http\Controllers\User\Transfer\TransferController;
 use App\Http\Controllers\User\Transaction\TransactionHistoryController;
 use App\Http\Controllers\User\Transfer\BeneficiaryController;
+use App\Http\Controllers\User\Support\SupportChatController;
 
 
 Route::prefix('auth')->group(function () {
@@ -142,7 +143,9 @@ Route::middleware(['auth:sanctum', 'abilities:access'])->prefix('user')->group(f
     Route::get('transaction-history', TransactionHistoryController::class);
     Route::post('push-token', [PushTokenController::class, 'store']);
     Route::delete('push-token', [PushTokenController::class, 'destroy']);
+    Route::get('/support/messages', [SupportChatController::class, 'index']);
+    Route::post('/support/messages', [SupportChatController::class, 'store'])->middleware('throttle:20,1');
 
 
-
+    
 }); 
