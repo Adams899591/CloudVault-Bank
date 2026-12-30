@@ -25,7 +25,24 @@
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.USE_BIOMETRIC",
-        "android.permission.USE_FINGERPRINT"
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
       ]
     },
     "web": {
@@ -63,9 +80,24 @@
           "faceIDPermission": "Allow CloudVault Bank to use Face ID to log you in."
         }
       ],
-      ["expo-camera", { "cameraPermission": "CloudVault uses the camera to scan QR codes." }],
-      ["expo-image-picker", { "photosPermission": "CloudVault reads a picture of a QR code from your gallery." }],
-      ["expo-media-library", { "savePhotosPermission": "CloudVault saves QR codes to your gallery." }]
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "CloudVault uses the camera to scan QR codes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CloudVault reads a picture of a QR code from your gallery."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "CloudVault saves QR codes to your gallery."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
@@ -76,6 +108,12 @@
       "eas": {
         "projectId": "8aae555a-7e9b-45b0-8694-3bdd2bcc1397"
       }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/8aae555a-7e9b-45b0-8694-3bdd2bcc1397"
     }
   }
 }
